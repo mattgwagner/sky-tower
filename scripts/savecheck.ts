@@ -14,6 +14,6 @@ if (unpack(json) !== json) fail('a plain-JSON save from before compression did n
 const ratio = json.length / stored.length
 if (ratio < 4) fail(`only ${ratio.toFixed(1)}x smaller`)
 if (serialize(deserialize(unpack(stored))) !== json) fail('round trip through the game changed the save')
-const emoji = JSON.stringify({ name: 'Dean’s 🏰 Tower', s: 'é😀' })
+const emoji = JSON.stringify({ name: 'Sam’s 🏰 Tower', s: 'é😀' })
 if (unpack(pack(emoji)) !== emoji) fail('non-ASCII text did not survive')
 console.log(`savecheck ok: ${json.length} → ${stored.length} chars (${ratio.toFixed(1)}x smaller)`)
