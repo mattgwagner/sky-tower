@@ -25,6 +25,7 @@ import { concertDoors, concertMinute, concertOpen, concertPerHour, concertStay }
 import { clankyPerHour, depotPerHour, precinctPerHour, readingPerHour } from './crossover'
 import { bump } from './stickers'
 import { crossLeave, crossMinute, crossPerHour, isCrossoverA } from './crossover-a'
+import { crossCMinute, crossCPerHour, isCrossoverC } from './crossover-c'
 import { contractsDay, contractsHour, contractsMinute } from './contracts'
 import { demolish, earn, facilitiesOf, fx, lobbyEntrances, log, spend, today, topFloor } from './world'
 
@@ -543,6 +544,10 @@ const FUN_HOURS: Partial<Record<FacilityKind, [number, number][]>> = {
   lightsOutHall: [[at(14), at(24)], [at(0), at(1)]],
   lampHall: [[at(12), at(24)]],
   mathWorkshop: [[at(9), at(18)]],
+  jazzLounge: [[at(17), at(24)], [at(0), at(1)]],
+  snackShop: [[at(20), at(24)], [at(0), at(2)]],
+  ratNest: [[at(18), at(24)]],
+  mysteryCar: [[at(9, 30), at(19, 30)]],
 }
 /** Opening windows for a kind, in minutes after midnight. Empty when it never closes or has none. */
 export function hoursOf(k: FacilityKind): [number, number][] {
@@ -589,6 +594,10 @@ function stayFor(g: Game, k: FacilityKind) {
     case 'lightsOutHall': return rnd(25, 50)
     case 'lampHall': return rnd(20, 40)
     case 'mathWorkshop': return rnd(20, 40)
+    case 'jazzLounge': return rnd(30, 60)
+    case 'snackShop': return rnd(10, 20)
+    case 'ratNest': return rnd(10, 25)
+    case 'mysteryCar': return rnd(20, 40)
     default: return rnd(20, 40)
   }
 }
@@ -676,6 +685,7 @@ function spawnVisitors(g: Game) {
     else if (f.kind === 'clanky') perHour = clankyPerHour(m)
     else if (f.kind === 'readingRoom') perHour = readingPerHour(isWeekend(g.time))
     else if (isCrossoverA(f.kind)) perHour = crossPerHour(g, f.kind)
+    else if (isCrossoverC(f.kind)) perHour = crossCPerHour(g, f.kind)
     perHour *= holidayRush(g, f.kind)
     if (perHour <= 0) continue
     const doors = f.kind === 'concertHall' ? concertDoors(g) : 1
@@ -783,7 +793,7 @@ function doAct(g: Game, p: Person, act: string) {
       return
     case 'snack':
       if (p.state !== 'inside') return
-      goShopping(g, p, ['donuts', 'candy', 'iceCream'])
+      goShopping(g, p, ['donuts', 'candy', 'iceCream', 'snackShop'])
       return
     case 'fun':
       if (p.state !== 'inside') return
@@ -1373,6 +1383,8 @@ function funEvents(g: Game, m: number) {
   if (!discoWired) { discoWired = true; discoFx.play = (name) => sound.play(name) }
   discoMinute(g, m)
   crossMinute(g, m)
+  const crossSfx = crossCMinute(g, m)
+  if (crossSfx) sound.play(crossSfx)
   const countdown: Record<number, string> = { [LAUNCH - 15]: '3…', [LAUNCH - 10]: '2…', [LAUNCH - 5]: '1…' }
   for (const f of g.facilities.values()) {
     if (!f.reachable || f.fire) continue

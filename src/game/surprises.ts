@@ -11,8 +11,9 @@ import { dayIsClear, startGiant } from './giants'
 import { startDiscoFever } from './disco'
 import { huggyCanHide, releaseHuggy, startEntity, startUfo, startVip } from './sim'
 import { DOORS, showAt, startMysteryBand } from './concert'
+import { RAID_AT, raidPossible, startRatRaid } from './crossover-c'
 
-export type SurpriseId = 'huggy' | 'monkey' | 'rush' | 'seek' | 'ufo' | 'ape' | 'dragon' | 'skywriter' | 'vip' | 'mysteryBand' | 'disco'
+export type SurpriseId = 'huggy' | 'monkey' | 'rush' | 'seek' | 'ufo' | 'ape' | 'dragon' | 'skywriter' | 'vip' | 'mysteryBand' | 'disco' | 'ratRaid'
 
 interface Surprise {
   id: SurpriseId
@@ -70,6 +71,8 @@ export const SURPRISES: Surprise[] = [
   { id: 'vip', weight: 0.5, eligible: (g, d) => !g.flags.vip && g.stars >= 3 && !isWeekend(d * 1440) && facilitiesOf(g, 'hotelSuite').length > 0 && !vipStaying(g), at: () => 13 * 60, start: (g) => startVip(g) },
   // Light weight so a UFO still lands in surprisecheck's seed-2 month, and Disco Fever still shows up.
   { id: 'disco', weight: 0.45, eligible: (g) => facilitiesOf(g, 'disco').length > 0, at: () => 21 * 60, start: (g) => startDiscoFever(g) },
+  // The Rat Nest sneaks out for food about once a month, after midnight, never on top of a late-night scare.
+  { id: 'ratRaid', weight: 0.3, eligible: (g) => raidPossible(g) && !lateNight(g), at: () => RAID_AT, start: (g) => startRatRaid(g) },
 ]
 
 const byId = (id: SurpriseId) => SURPRISES.find((s) => s.id === id)!

@@ -1,4 +1,4 @@
-// Headless: a tower that can have every surprise, run 30 days. Prints each day's surprise and checks the budget.
+// Headless: a tower that can have every surprise, run 60 days. Prints each day's surprise and checks the budget.
 import { newGame } from '../src/game/state'
 import type { Game } from '../src/game/state'
 import { afterBuild, step } from '../src/game/sim'
@@ -6,7 +6,8 @@ import { addCar, paintRun, placeFacility, placeShaft } from '../src/game/world'
 import { SURPRISES, surpriseDay } from '../src/game/surprises'
 import type { SurpriseId } from '../src/game/surprises'
 
-const DAYS = 30
+// Two months: the rarer groups (giants, UFO) come up about once a month, so one 30-day run could miss them.
+const DAYS = 60
 const TOP = 21
 
 const g = newGame('family', false)
@@ -26,6 +27,8 @@ must('housekeeping', 60, 6)
 must('concertHall', 110, 7)
 must('rocketPad', 110, TOP + 1)
 must('disco', 148, 8)
+must('ratNest', 60, 9)
+must('fastFood', 80, 9)
 g.mode = 'family'
 g.stars = 3
 g.flags.seed = Number(process.env.SEED ?? 2)
@@ -34,7 +37,7 @@ afterBuild(g)
 // The issue's groups: the three giants share one budget, and so do Rush and Seek.
 const GROUP: Record<SurpriseId, string> = {
   huggy: 'huggy', monkey: 'monkey', rush: 'rush/seek', seek: 'rush/seek', ufo: 'ufo',
-  ape: 'giants', dragon: 'giants', skywriter: 'giants', vip: 'vip', mysteryBand: 'mysteryBand', disco: 'disco',
+  ape: 'giants', dragon: 'giants', skywriter: 'giants', vip: 'vip', mysteryBand: 'mysteryBand', disco: 'disco', ratRaid: 'ratRaid',
 }
 
 // Draws alone, over many seeds on this same tower: the long-run rate per week for each group.
@@ -83,6 +86,7 @@ const mark: Record<SurpriseId, (g: Game) => unknown> = {
   vip: (g) => g.flags.vipVisit,
   mysteryBand: (g) => g.flags.concertMystery,
   disco: (g) => g.flags.discoFever,
+  ratRaid: (g) => g.flags.ratRaid?.start,
 }
 const started: { id: SurpriseId; day: number; t: number }[] = []
 const dud: string[] = []
@@ -121,10 +125,13 @@ const fail: string[] = []
 for (const [d, ids] of perDay) if (ids.length > 1) fail.push(`day ${d} had ${ids.length} surprises: ${ids.join(', ')}`)
 // The last day's night surprise may still be due after the run ends; count draws, not starts, for the total.
 const surpriseDays = drawn.filter(Boolean).length
-if (surpriseDays < 8 || surpriseDays > 18) fail.push(`${surpriseDays} surprise days in ${DAYS}, want 8..18`)
+if (surpriseDays < 16 || surpriseDays > 36) fail.push(`${surpriseDays} surprise days in ${DAYS}, want 16..36`)
 const missingStarts = drawn.map((id, i) => ({ id, day: i + 1 })).filter((x) => x.id && x.day < DAYS && !perDay.get(x.day)?.includes(x.id))
 for (const x of missingStarts) fail.push(`day ${x.day} drew ${x.id} but it never started`)
+// The rat raid is about once a month, so one 60-day run can still miss it; its weekly band below covers it.
+const RARE = new Set(['ratRaid'])
 for (const grp of new Set(Object.values(GROUP))) {
+  if (RARE.has(grp)) continue
   if (!drawn.some((id) => id && GROUP[id] === grp)) fail.push(`${grp} never drawn in ${DAYS} days`)
 }
 console.log('per week over 400 towers:', Object.entries(week).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(' · '), `· longest huggy wait ${huggyWait} nights`)
@@ -134,7 +141,9 @@ const near = (k: string, lo: number, hi: number) => {
 near('quiet', 2.5, 3.5)
 // Huggy's pity night (#16) takes about a tenth of the draws, so the other weekly ones sit a little under 1.
 near('huggy', 1, 1.6); near('monkey', 0.6, 1.3); near('rush/seek', 0.6, 1.3)
-near('ufo', 0.3, 0.7); near('giants', 0.3, 0.7); near('vip', 0.1, 0.6); near('mysteryBand', 0.15, 0.5)
+// Every new surprise shares the four-a-week cap, so the giants sit just under 0.3 once the rat raid joins.
+near('ufo', 0.3, 0.7); near('giants', 0.25, 0.7); near('vip', 0.1, 0.6); near('mysteryBand', 0.15, 0.5)
+near('ratRaid', 0.1, 0.4)
 // Huggy's pity nights take draws from everyone else: every id must still come up somewhere in 400 towers.
 for (const s of SURPRISES) if (!seen.has(s.id)) fail.push(`${s.id} never drawn in 400 towers`)
 // Huggy is out at least once in any 7 nights while there's a toy factory.

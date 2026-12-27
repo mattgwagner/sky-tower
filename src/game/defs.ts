@@ -89,6 +89,10 @@ export type FacilityKind =
   | 'lightsOutHall'
   | 'lampHall'
   | 'mathWorkshop'
+  | 'jazzLounge'
+  | 'snackShop'
+  | 'ratNest'
+  | 'mysteryCar'
 
 export type TransportKind = 'elevator' | 'serviceElevator' | 'expressElevator' | 'partyElevator'
 
@@ -256,6 +260,14 @@ export const FACILITIES: Record<FacilityKind, FacilityDef> = {
     blurb: 'Swinging lamps. When the lights flicker… HIDE!' },
   mathWorkshop: { kind: 'mathWorkshop', name: 'Math Maker\'s Workshop', emoji: '🔨', category: 'crossover', width: 20, height: 1, cost: 180000, stars: 1, pop: 4,
     blurb: 'Sawdust and sparks. At noon he paints a free tile of floor next door, if there\'s room.' },
+  jazzLounge: { kind: 'jazzLounge', name: 'McCoooKee\'s Lounge', emoji: '🎷', category: 'crossover', width: 20, height: 1, cost: 180000, stars: 1, pop: 4,
+    blurb: 'Jazz sets at 8pm and 10:30pm. A balloon pops, the band starts… and he stares at you. Rude!' },
+  snackShop: { kind: 'snackShop', name: 'Midnight Snack Shop', emoji: '👻', category: 'crossover', width: 14, height: 1, cost: 90000, stars: 1, pop: 3,
+    blurb: 'Cocoa, Bone Cookies and Goo Slush from 8pm to 2am. Monsters line up at midnight.' },
+  ratNest: { kind: 'ratNest', name: 'Rat Nest', emoji: '🐀', category: 'crossover', width: 12, height: 1, cost: 70000, stars: 1, pop: 2,
+    blurb: 'Four rats and a pile of loot in the wall. Some nights they sneak out to raid the food rooms.' },
+  mysteryCar: { kind: 'mysteryCar', name: 'Mystery Express Platform', emoji: '🔑', category: 'crossover', width: 30, height: 1, cost: 260000, stars: 2, pop: 6,
+    blurb: 'A locked train car pulls in at 10, 1, 4 and 7. Crack the lock and see what\'s inside!' },
 }
 
 export interface TransportDef {
@@ -342,6 +354,7 @@ export const SPEND: Partial<Record<FacilityKind, number>> = {
   disco: 300,
   ghostDepot: 200, precinct: 40, clanky: 400, readingRoom: 80,
   doorHall: 400, karaoke: 250, mortimerShop: 400, lightsOutHall: 400, lampHall: 300, mathWorkshop: 300,
+  jazzLounge: 350, snackShop: 150, ratNest: 80, mysteryCar: 300,
 }
 export const SHOP_CAPACITY: Partial<Record<FacilityKind, number>> = {
   fastFood: 14, restaurant: 18, shop: 8, cinema: 60, partyHall: 40,
@@ -353,13 +366,14 @@ export const SHOP_CAPACITY: Partial<Record<FacilityKind, number>> = {
   disco: 40,
   ghostDepot: 24, precinct: 10, clanky: 12, readingRoom: 16,
   doorHall: 24, karaoke: 12, mortimerShop: 8, lightsOutHall: 20, lampHall: 14, mathWorkshop: 12,
+  jazzLounge: 14, snackShop: 10, ratNest: 8, mysteryCar: 24,
 }
 
 /** Places to eat, by meal. */
 export const LUNCH: FacilityKind[] = ['fastFood', 'restaurant', 'pizza', 'tacos', 'sushi', 'market', 'clanky']
 export const DINNER: FacilityKind[] = ['restaurant', 'fastFood', 'pizza', 'sushi', 'tacos', 'fazbear', 'market', 'clanky']
 export const BREAKFAST: FacilityKind[] = ['pancakes', 'donuts', 'market']
-export const FOOD: FacilityKind[] = [...LUNCH, ...BREAKFAST, 'candy', 'fazbear']
+export const FOOD: FacilityKind[] = [...LUNCH, ...BREAKFAST, 'candy', 'fazbear', 'snackShop']
 
 /** Fun Zone places people visit like shops. */
 export const ATTRACTIONS: FacilityKind[] = [
@@ -369,6 +383,7 @@ export const ATTRACTIONS: FacilityKind[] = [
   'disco',
   'ghostDepot', 'precinct', 'readingRoom',
   'doorHall', 'karaoke', 'mortimerShop', 'lightsOutHall', 'lampHall', 'mathWorkshop',
+  'jazzLounge', 'ratNest', 'mysteryCar',
 ]
 
 export function isHotel(k: FacilityKind) {

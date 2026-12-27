@@ -16,6 +16,7 @@ import { playgroundRainedOut, playgroundSwing } from '../game/playground'
 import { discoBeat, discoFlashCount, discoMode, discoStatus, danceOffNow, feverOn, feverSpin } from '../game/disco'
 import { clankyStatus, depotStatus, precinctStatus, readingStatus } from '../game/crossover'
 import { crossLeave, doorPeek, lampFlicker, makerWalk } from '../game/crossover-a'
+import { jazzSet, mysteryStop, raidNow } from '../game/crossover-c'
 import { huggyWhooshCount } from '../render/renderer'
 import { totalWaiting } from '../game/elevators'
 import { stickerProgress, stickersApi } from '../game/stickers'
@@ -46,7 +47,7 @@ if (import.meta.env.DEV) {
   void Promise.all([import('../game/world'), import('../game/sim'), import('../render/sky-fx'), import('../game/surprises')]).then(([world, sim, sky, surprises]) => {
     // forceSurprise('ufo') starts that surprise now, for screenshots
     const forceSurprise = (id: SurpriseId) => surprises.forceSurprise(ctl.g, id)
-    w.api = { ...world, ...sim, ...sky, stickers: stickersApi, forceSurprise, playgroundSwing, discoMode, feverOn, feverSpin, danceOffNow, discoBeat, discoFlashCount, huggyWhooshCount, crossLeave, doorPeek, lampFlicker, makerWalk }
+    w.api = { ...world, ...sim, ...sky, stickers: stickersApi, forceSurprise, playgroundSwing, discoMode, feverOn, feverSpin, danceOffNow, discoBeat, discoFlashCount, huggyWhooshCount, crossLeave, doorPeek, lampFlicker, makerWalk, jazzSet, mysteryStop, raidNow }
   })
 }
 
@@ -431,6 +432,10 @@ const TOOL_GROUPS: Record<Category, { label?: string; tools: ToolId[] }[]> = {
     { label: 'Midnight Hotel', tools: ['mortimerShop', 'lightsOutHall'] },
     { label: 'Night Shift', tools: ['lampHall'] },
     { label: 'Math Maker', tools: ['mathWorkshop'] },
+    { label: 'Don\'t Eat Me', tools: ['jazzLounge'] },
+    { label: 'Boo Bucks', tools: ['snackShop'] },
+    { label: 'A Rat\'s Life', tools: ['ratNest'] },
+    { label: 'Mystery Express', tools: ['mysteryCar'] },
   ],
 }
 
@@ -718,7 +723,7 @@ function Help({ onClose }: { onClose: () => void }) {
         <p><b>🐸 Frogs!</b> The Rainforest frogs sing every night at 7pm, and they go extra hoppy on rainy days.</p>
         <p><b>🎤 Concert Hall.</b> A different band every night at 7:30pm (Sunday is a 2pm matinee). Fill every seat for a SOLD OUT show!</p>
         <p><b>🪩 Disco.</b> A light-up dance floor. Kids' disco until 7, night club after, and a dance-off at 10. Tap the DJ!</p>
-        <p><b>🔀 Crossovers.</b> Rooms from your other games, grouped by game: Door Codes, Midnight Hotel, Night Shift, Math Maker, Midnight Line, Comic Cop and Creakwood. Same characters, now in your tower. Tap them in Look mode!</p>
+        <p><b>🔀 Crossovers.</b> Rooms from your other games, grouped by game: Door Codes, Midnight Hotel, Night Shift, Math Maker, Midnight Line, Comic Cop, Creakwood, Don't Eat Me, Boo Bucks, A Rat's Life and Mystery Express. Same characters, now in your tower. Tap them in Look mode!</p>
         <p><b>9. Stars.</b> Hit the population goal and build what the goal card asks for. Each star unlocks new buildings. The Cathedral on top earns the TOWER rating.</p>
         <p className="keys">Controls: drag to move around · scroll or pinch to zoom · Space pause · 1–4 speed · B demolish · Esc stop building · M happiness view</p>
       </div>

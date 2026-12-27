@@ -9,6 +9,7 @@ import { paintPlayground } from './playground'
 import { paintDisco } from './disco'
 import { paintClanky, paintGhostDepot, paintPrecinct, paintReadingRoom } from './crossover'
 import { paintDoorHall, paintKaraoke, paintLampHall, paintLightsOutHall, paintMathWorkshop, paintMortimerShop } from './crossover-a'
+import { paintJazzLounge, paintMysteryCar, paintRatNest, paintSnackShop } from './crossover-c'
 
 export const T = 8 // px per tile
 export const FH = 32 // px per floor
@@ -994,6 +995,7 @@ Object.assign(painters, {
   doorHall: paintDoorHall, karaoke: paintKaraoke, mortimerShop: paintMortimerShop,
   lightsOutHall: paintLightsOutHall, lampHall: paintLampHall, mathWorkshop: paintMathWorkshop,
 })
+Object.assign(painters, { jazzLounge: paintJazzLounge, snackShop: paintSnackShop, ratNest: paintRatNest, mysteryCar: paintMysteryCar })
 
 export const TOY_CASE = [12, 26] as const
 export const TOY_BELT = [50, 140] as const

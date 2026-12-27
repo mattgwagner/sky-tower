@@ -9,6 +9,7 @@ import { trainPhase } from './sim'
 import { monkeyOn } from './zoo'
 import { discoPoke } from './disco'
 import { crossPoke, isCrossoverA } from './crossover-a'
+import { crossCPoke, isCrossoverC } from './crossover-c'
 import { fx } from './world'
 
 interface Poke { says: string[]; color?: string; sfx?: Sfx }
@@ -84,6 +85,10 @@ const POKES: Partial<Record<FacilityKind, Poke>> = {
   lightsOutHall: { says: ['You found me! 👻'], color: '#bfefff', sfx: 'twinkle' },
   lampHall: { says: ['When the lights flicker… HIDE! 💡'], color: '#ffcf7a', sfx: 'flicker' },
   mathWorkshop: { says: ['Measure twice, hammer once! ✏️'], color: '#9ff5d5', sfx: 'click' },
+  jazzLounge: { says: ['L! Don\'t. Eat. Me.'], color: '#d9a868', sfx: 'boing' },
+  snackShop: { says: ['Boo! …I mean, cookies please.'], color: '#c084fc', sfx: 'cash' },
+  ratNest: { says: ['*sniff sniff* 🐀'], color: '#f2a0a8', sfx: 'scratch' },
+  mysteryCar: { says: ['Click… click… CLICK! 🔑'], color: '#ffcf4a', sfx: 'whistle' },
 }
 
 const lastPoke = new Map<number, number>()
@@ -108,6 +113,7 @@ export function pokeFacility(g: Game, f: Facility, now: number, tile?: number, f
   lastPoke.set(f.id, now)
   if (f.kind === 'disco') return discoPoke(g, f, now, tile ?? f.x + 4, floor ?? f.floor)
   if (isCrossoverA(f.kind)) return crossPoke(g, f, now, tile ?? f.x + f.width / 2, floor ?? f.floor)
+  if (isCrossoverC(f.kind)) return crossCPoke(g, f, now, tile ?? f.x + f.width / 2, floor ?? f.floor)
   if (f.kind === 'fazbear') {
     const night = minuteOfDay(g.time) < 6 * 60
     const says = night ? ['JUMPSCARE! 😱', 'Hurr hurr hurr…', 'Was that Foxy?! 🦊', 'Check the cameras! 📹', 'Close the door!! 🚪']

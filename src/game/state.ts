@@ -176,6 +176,8 @@ export interface Game {
     lastSurprise?: { id: SurpriseId | null; day: number; at: number } | null
     /** Sim minute Disco Fever started. Missing on older saves. */
     discoFever?: number
+    /** The Rat Nest's raid surprise: which nest, which food room, when it set out. */
+    ratRaid?: { nest: number; food: number; start: number; done: boolean } | null
     /** Bumped when the DJ is poked, so the floor pattern flips. */
     discoPattern?: number
     /** Tonight's 10pm dance-off, once the floor has a crowd. */

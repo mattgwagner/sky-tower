@@ -1,6 +1,6 @@
 // Tiny WebAudio synth: sound effects + an easygoing lobby-music loop.
 export type Sfx = 'ding' | 'cash' | 'build' | 'star' | 'alarm' | 'boom' | 'party' | 'move' | 'bad' | 'click' | 'rocket' | 'roar' | 'spooky' | 'ufo' | 'boing' | 'rotor'
-  | 'splash' | 'strike' | 'bell' | 'honk' | 'arcade' | 'thunder' | 'shutter' | 'twinkle' | 'meow' | 'woof' | 'train' | 'pop' | 'scare' | 'rush' | 'flicker' | 'heartbeat' | 'whistle' | 'scratch'
+  | 'splash' | 'strike' | 'bell' | 'honk' | 'arcade' | 'thunder' | 'shutter' | 'twinkle' | 'meow' | 'woof' | 'train' | 'pop' | 'scare' | 'rush' | 'flicker' | 'heartbeat' | 'whistle' | 'scratch' | 'jazz'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
@@ -97,6 +97,14 @@ export function play(name: Sfx) {
     case 'pop': tone(500, t, 0.07, 'sine', 0.18, undefined, 1400); break
     case 'rotor': noise(t, 0.45, 0.28, 420); tone(92, t, 0.4, 'sawtooth', 0.05); tone(98, t, 0.4, 'sawtooth', 0.04); break
     case 'scratch': noise(t, 0.16, 0.35, 2800); tone(240, t, 0.18, 'sawtooth', 0.08, undefined, 70); break
+    case 'jazz': {
+      // a bar of walking bass, a ride cymbal on the off-beats, and two piano stabs
+      const beat = 0.3
+      ;[110, 138.6, 164.8, 185].forEach((f, i) => tone(f, t + i * beat, beat * 0.9, 'triangle', 0.22))
+      for (let i = 0; i < 4; i++) noise(t + i * beat + beat * 0.66, 0.06, 0.06, 7500)
+      for (const s of [1, 3]) [440, 554.4, 659.3].forEach((f) => tone(f, t + s * beat + beat * 0.66, 0.16, 'sine', 0.06))
+      break
+    }
   }
 }
 

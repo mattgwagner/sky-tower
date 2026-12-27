@@ -20,14 +20,14 @@ const px = (c: Ctx, color: string, x: number, y: number, w: number, h: number) =
 }
 
 /** Paints in room sprite units: (x, y) from the room's top-left, scaled by z. */
-interface Pen {
+export interface Pen {
   c: Ctx
   z: number
   r(color: string, x: number, y: number, w: number, h: number): void
   X(x: number): number
   Y(y: number): number
 }
-function pen(c: Ctx, p: { x: number; y: number }, z: number): Pen {
+export function pen(c: Ctx, p: { x: number; y: number }, z: number): Pen {
   return {
     c, z,
     r: (color, x, y, w, h) => { c.fillStyle = color; c.fillRect(p.x + x * z, p.y + y * z, w * z, h * z) },
@@ -36,11 +36,11 @@ function pen(c: Ctx, p: { x: number; y: number }, z: number): Pen {
   }
 }
 /** The same pen, unscaled, for the cached painters. */
-function flat(c: Ctx): Pen {
+export function flat(c: Ctx): Pen {
   return { c, z: 1, r: (color, x, y, w, h) => px(c, color, x, y, w, h), X: (x) => x, Y: (y) => y }
 }
 
-function text(q: Pen, s: string, x: number, y: number, size: number, color: string) {
+export function text(q: Pen, s: string, x: number, y: number, size: number, color: string) {
   q.c.fillStyle = color
   q.c.font = `bold ${Math.max(4, Math.round(size * q.z))}px monospace`
   q.c.textAlign = 'center'
@@ -187,7 +187,7 @@ function clonk(q: Pen, x: number, y: number, listen: boolean) {
 }
 
 const NOTE_COLOR = '#fde68a'
-function notes(q: Pen, x: number, y: number, now: number, n = 3) {
+export function notes(q: Pen, x: number, y: number, now: number, n = 3) {
   for (let i = 0; i < n; i++) {
     const t = ((now / 900 + i / n) % 1)
     const nx = x + Math.sin(t * 6 + i) * 3 + i * 3

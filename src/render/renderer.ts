@@ -20,6 +20,7 @@ import { drawConcertHall } from './concert'
 import { drawDisco, drawFeverLights } from './disco'
 import { drawClanky, drawGhostDepot, drawPrecinct, drawReadingRoom } from './crossover'
 import { drawCarried, drawCrossover } from './crossover-a'
+import { drawCrossoverC, drawRaidVisit } from './crossover-c'
 import { feverOn, feverSpin } from '../game/disco'
 import { pokeWobble } from './poke-fx'
 import { drawHolidayAmbient, drawHolidayDecor, drawHolidayWear, holidaySky } from './holidays'
@@ -412,6 +413,7 @@ const NO_CROWD = new Set<FacilityKind>([
   'lobby', 'parking', 'market', 'playground', 'disco',
   'ghostDepot', 'precinct', 'clanky', 'readingRoom',
   'doorHall', 'karaoke', 'mortimerShop', 'lightsOutHall', 'lampHall', 'mathWorkshop',
+  'jazzLounge', 'snackShop', 'ratNest', 'mysteryCar',
 ])
 
 function drawFacility(c: CanvasRenderingContext2D, g: Game, f: Facility, S: (x: number, y: number) => { x: number; y: number }, z: number, m: number, now: number, ov: Overlay) {
@@ -449,6 +451,7 @@ function drawFacility(c: CanvasRenderingContext2D, g: Game, f: Facility, S: (x: 
   if (f.kind === 'parking' && f.reachable) drawCar(c, p.x + 10 * z, p.y + h - 3 * z, z, f.id)
   if (f.kind === 'cathedral' && !hasSpire(g)) drawSpire(c, p.x + w / 2, p.y, z)
   if (z >= 0.6) drawFun(c, g, f, p, w, h, z, now, m)
+  if (z >= 0.6 && g.flags.ratRaid && !g.flags.ratRaid.done) drawRaidVisit(c, g, f, p, w, h, z, now)
   if (feverOn(g)) drawFeverLights(c, f.kind, p, w, h, z, now, f.id)
   drawHolidayDecor(c, g, f, p, w, h, z, now, m)
   if (isHotel(f.kind) && z >= 1.2) drawDoorPlate(c, g, f, p, w, h, z)
@@ -1405,6 +1408,12 @@ function drawFun(c: CanvasRenderingContext2D, g: Game, f: Facility, p: Pt, w: nu
     case 'mathWorkshop':
       if (hidingOn(g, f.floor)) return
       return drawCrossover(c, g, f, p, w, h, z, now, (x, y, shirt, frame) => drawPersonAt(c, x, y, z, personColor(shirt), frame, 0))
+    case 'jazzLounge':
+    case 'snackShop':
+    case 'ratNest':
+    case 'mysteryCar':
+      if (hidingOn(g, f.floor)) return
+      return drawCrossoverC(c, g, f, p, w, h, z, now, (x, y, shirt, frame) => drawPersonAt(c, x, y, z, personColor(shirt), frame, 0))
   }
 }
 

@@ -103,6 +103,10 @@ const FUN_THOUGHTS: Partial<Record<string, string[]>> = {
   lightsOutHall: ['Where\'s Giggles?', 'Point the flashlight over there! 🔦', 'I heard a giggle…'],
   lampHall: ['The lamps are swinging…', 'If they flicker, HIDE', 'That was close!'],
   mathWorkshop: ['Sawdust everywhere!', 'He\'s hammering so fast 🔨', 'I want to measure stuff'],
+  jazzLounge: ['Is he… staring at me?', 'Don\'t pop the balloons!', 'This jazz is SO smooth 🎷', 'He did the L at me!'],
+  snackShop: ['Bone Cookies! 🍪', 'A ghost is in line behind me', 'Goo Slush is the best'],
+  ratNest: ['A rat in a beanie!', 'Look at all that loot 🧀', 'Where do they get the cheese?'],
+  mysteryCar: ['What\'s in the car?', 'I want to crack the lock 🔑', 'I hope it\'s the candy car'],
 }
 
 const PARTY_THOUGHTS = ['This is the BEST elevator', 'I rode it three times on purpose']
